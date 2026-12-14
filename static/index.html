@@ -1,12 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodlens – Find the emotion in any text</title>
+  <meta name="description" content="Paste a sentence and a BiGRU neural network tells you which emotion it carries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Hello, World!</h1>
+  <div class="glow" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="/">Moodlens</a>
+      <div class="status" id="status" data-state="wait" role="status">
+        <i></i><span>Waking up the model</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT: input -->
+      <section class="left">
+        <h1>Paste a sentence.<br>See the emotion in it.</h1>
+        <p class="lede">A BiGRU network reads your text and scores it across six emotions.</p>
+
+        <div class="editor" id="editor">
+          <textarea id="input" maxlength="2000" rows="6" spellcheck="false"
+            placeholder="Try: I can't believe they remembered my birthday!" aria-label="Text to analyze"></textarea>
+          <div class="editor-foot">
+            <span class="count"><b id="count">0</b> / 2000</span>
+            <button class="ghost" id="clear" type="button" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div class="samples" id="samples" aria-label="Sample sentences">
+          <button type="button" data-t="I just got the job offer and I can't stop smiling today!">😊 Good news</button>
+          <button type="button" data-t="I miss how things used to be, the house feels so empty now.">😢 Missing someone</button>
+          <button type="button" data-t="How dare you lie to my face and then act like nothing happened!">😡 Betrayed</button>
+          <button type="button" data-t="I heard footsteps behind me and my hands started shaking.">😨 Late walk</button>
+          <button type="button" data-t="Wait, you drove four hours just to surprise me? No way!">😲 Surprise visit</button>
+          <button type="button" data-t="Every little thing about you makes my heart feel so full.">❤️ Fond</button>
+        </div>
+
+        <div class="actions">
+          <button class="go" id="go" type="button">
+            <span class="go-label">Detect emotion</span>
+            <span class="go-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <span class="keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </section>
+
+      <!-- RIGHT: result -->
+      <section class="right" aria-live="polite">
+        <div class="stage" id="stage" data-has="false">
+          <div class="empty" id="empty">
+            <div class="empty-faces" aria-hidden="true">
+              <span>😢</span><span>😊</span><span>❤️</span><span>😡</span><span>😨</span><span>😲</span>
+            </div>
+            <p>Your result shows up here. Write something or pick a sample to start.</p>
+          </div>
+
+          <div class="result" id="result" hidden>
+            <div class="verdict">
+              <div class="emoji" id="emoji"></div>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+                  <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                  <circle class="ring-fg" id="ring" cx="60" cy="60" r="52"/>
+                </svg>
+                <div class="ring-num"><b id="pct">0</b><small>%</small></div>
+              </div>
+            </div>
+            <h2 id="emotion"></h2>
+            <p class="blurb" id="blurb"></p>
+            <ul class="bars" id="bars"></ul>
+          </div>
+        </div>
+
+        <div class="history" id="history" hidden>
+          <h3>Recent</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
 </body>
 </html>
